@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Excel Keyboard Shortcut Keys By eD</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --surface2:  #1c232d;
+      --border:    #30363d;
+
+      --green:     #3fb950;
+      --green-dim: #1a3d24;
+      --blue:      #58a6ff;
+      --blue-dim:  #0d2a52;
+      --purple:    #a371f7;
+      --purple-dim:#2d1b5e;
+      --orange:    #f0883e;
+      --orange-dim:#4a2408;
+      --teal:      #39d2c0;
+      --teal-dim:  #0a3330;
+      --gold:      #e3b341;
+      --gold-dim:  #3d2d08;
+      --red:       #f85149;
+      --red-dim:   #3d0c0a;
+      --pink:      #f778ba;
+      --pink-dim:  #3d1228;
+
+      --text:      #e6edf3;
+      --muted:     #7d8590;
+      --key-bg:    #21262d;
+
+      --radius:    10px;
+      --mono:      'JetBrains Mono', monospace;
+      --display:   'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      min-height: 100vh;
+      padding: 32px 24px 48px;
+    }
+
+    /* ─── HEADER ───────────────────────────────────────────────── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding: 28px 36px;
+      background: linear-gradient(135deg, #161b22 0%, #1c2a1c 50%, #161b22 100%);
+      border: 1px solid var(--green-dim);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(63,185,80,.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 50%, rgba(88,166,255,.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+    }
+    .kb-icon {
+      font-size: 38px;
+      filter: drop-shadow(0 0 12px rgba(63,185,80,.6));
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { filter: drop-shadow(0 0 10px rgba(63,185,80,.5)); }
+      50%      { filter: drop-shadow(0 0 22px rgba(63,185,80,.9)); }
+    }
+    .header-title {
+      font-family: var(--display);
+      font-size: clamp(22px, 3.5vw, 42px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .header-title span { color: var(--gold); }
+    .excel-badge {
+      background: #217346;
+      color: #fff;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 26px;
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 24px rgba(33,115,70,.6);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* ─── GRID LAYOUT ──────────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    /* ─── CARD ─────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+
+    .card-header {
+      padding: 11px 16px;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-body { padding: 12px 16px; }
+
+    /* color themes */
+    .c-green  { border-top: 2px solid var(--green);  }
+    .c-green  .card-header { background: var(--green-dim);  color: var(--green);  }
+    .c-blue   { border-top: 2px solid var(--blue);   }
+    .c-blue   .card-header { background: var(--blue-dim);   color: var(--blue);   }
+    .c-purple { border-top: 2px solid var(--purple); }
+    .c-purple .card-header { background: var(--purple-dim); color: var(--purple); }
+    .c-orange { border-top: 2px solid var(--orange); }
+    .c-orange .card-header { background: var(--orange-dim); color: var(--orange); }
+    .c-teal   { border-top: 2px solid var(--teal);   }
+    .c-teal   .card-header { background: var(--teal-dim);   color: var(--teal);   }
+    .c-gold   { border-top: 2px solid var(--gold);   }
+    .c-gold   .card-header { background: var(--gold-dim);   color: var(--gold);   }
+    .c-red    { border-top: 2px solid var(--red);    }
+    .c-red    .card-header { background: var(--red-dim);    color: var(--red);    }
+    .c-pink   { border-top: 2px solid var(--pink);   }
+    .c-pink   .card-header { background: var(--pink-dim);   color: var(--pink);   }
+
+    /* ─── SHORTCUT ROW ─────────────────────────────────────────── */
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .row:last-child { border-bottom: none; }
+
+    .key {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      min-width: 116px;
+      flex-wrap: wrap;
+    }
+    .kbd {
+      background: var(--key-bg);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid #000;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1.6;
+    }
+    .c-green  .kbd { border-color: var(--green-dim);  border-bottom-color: #000; color: var(--green);  }
+    .c-blue   .kbd { border-color: var(--blue-dim);   border-bottom-color: #000; color: var(--blue);   }
+    .c-purple .kbd { border-color: var(--purple-dim); border-bottom-color: #000; color: var(--purple); }
+    .c-orange .kbd { border-color: var(--orange-dim); border-bottom-color: #000; color: var(--orange); }
+    .c-teal   .kbd { border-color: var(--teal-dim);   border-bottom-color: #000; color: var(--teal);   }
+    .c-gold   .kbd { border-color: var(--gold-dim);   border-bottom-color: #000; color: var(--gold);   }
+    .c-red    .kbd { border-color: var(--red-dim);    border-bottom-color: #000; color: var(--red);    }
+    .c-pink   .kbd { border-color: var(--pink-dim);   border-bottom-color: #000; color: var(--pink);   }
+
+    .plus { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .dash { color: var(--muted); flex-shrink: 0; }
+    .desc { color: #9ca3af; }
+
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 6px 0;
+    }
+
+    /* two-column body */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px;
+    }
+
+    /* span helpers */
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+
+    /* ─── FOOTER ───────────────────────────────────────────────── */
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .footer .g { color: var(--gold); }
+    .footer .gr { color: var(--green); }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .span-2 { grid-column: span 2; }
+      .span-3 { grid-column: span 2; }
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .span-2, .span-3 { grid-column: span 1; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="kb-icon">⌨️</div>
+    <div class="header-title">KEYBOARD <span>SHORTCUT KEYS</span></div>
+  </div>
+  <div class="excel-badge">X</div>
+</header>
+
+<!-- GRID -->
+<div class="grid">
+
+  <!-- ① BASIC SHORTCUTS -->
+  <div class="card c-green">
+    <div class="card-header">📋 Basic Shortcuts</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">A</span></span><span class="dash">—</span><span class="desc">Select All</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">B</span></span><span class="dash">—</span><span class="desc">Bold</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">C</span></span><span class="dash">—</span><span class="desc">Copy</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">D</span></span><span class="dash">—</span><span class="desc">Fill Down</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F</span></span><span class="dash">—</span><span class="desc">Find</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">G</span></span><span class="dash">—</span><span class="desc">Goto</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">H</span></span><span class="dash">—</span><span class="desc">Replace</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">I</span></span><span class="dash">—</span><span class="desc">Italic</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">K</span></span><span class="dash">—</span><span class="desc">Insert Hyperlink</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">N</span></span><span class="dash">—</span><span class="desc">New Workbook</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">O</span></span><span class="dash">—</span><span class="desc">Open</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">P</span></span><span class="dash">—</span><span class="desc">Print</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">R</span></span><span class="dash">—</span><span class="desc">Fill Right</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">S</span></span><span class="dash">—</span><span class="desc">Save</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">U</span></span><span class="dash">—</span><span class="desc">Underline</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">V</span></span><span class="dash">—</span><span class="desc">Paste</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">W</span></span><span class="dash">—</span><span class="desc">Close</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">X</span></span><span class="dash">—</span><span class="desc">Cut</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Y</span></span><span class="dash">—</span><span class="desc">Repeat</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Z</span></span><span class="dash">—</span><span class="desc">Undo</span></div>
+      <hr class="divider"/>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">:</span></span><span class="dash">—</span><span class="desc">Insert Current Time</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">;</span></span><span class="dash">—</span><span class="desc">Insert Current Date</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">"</span></span><span class="dash">—</span><span class="desc">Copy Value from Cell Above</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">'</span></span><span class="dash">—</span><span class="desc">Copy Formula from Cell Above</span></div>
+    </div>
+  </div>
+
+  <!-- ② FUNCTION KEYS -->
+  <div class="card c-blue">
+    <div class="card-header">⌨ Function Keys (F1–F12)</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">F1</span></span><span class="dash">—</span><span class="desc">Help</span></div>
+      <div class="row"><span class="key"><span class="kbd">F2</span></span><span class="dash">—</span><span class="desc">Edit</span></div>
+      <div class="row"><span class="key"><span class="kbd">F3</span></span><span class="dash">—</span><span class="desc">Paste Name</span></div>
+      <div class="row"><span class="key"><span class="kbd">F4</span></span><span class="dash">—</span><span class="desc">Repeat last action</span></div>
+      <div class="row"><span class="key"><span class="kbd">F4</span></span><span class="dash">—</span><span class="desc">While typing a formula, switch between absolute/relative refs</span></div>
+      <div class="row"><span class="key"><span class="kbd">F5</span></span><span class="dash">—</span><span class="desc">Goto</span></div>
+      <div class="row"><span class="key"><span class="kbd">F6</span></span><span class="dash">—</span><span class="desc">Next Pane</span></div>
+      <div class="row"><span class="key"><span class="kbd">F7</span></span><span class="dash">—</span><span class="desc">Spell check</span></div>
+      <div class="row"><span class="key"><span class="kbd">F8</span></span><span class="dash">—</span><span class="desc">Extend mode</span></div>
+      <div class="row"><span class="key"><span class="kbd">F9</span></span><span class="dash">—</span><span class="desc">Recalculate all workbooks</span></div>
+      <div class="row"><span class="key"><span class="kbd">F10</span></span><span class="dash">—</span><span class="desc">Activate Menu bar</span></div>
+      <div class="row"><span class="key"><span class="kbd">F11</span></span><span class="dash">—</span><span class="desc">New Chart</span></div>
+      <div class="row"><span class="key"><span class="kbd">F12</span></span><span class="dash">—</span><span class="desc">Save As</span></div>
+    </div>
+  </div>
+
+  <!-- ③ SHIFT + FUNCTION KEYS -->
+  <div class="card c-purple">
+    <div class="card-header">⇧ Shift + Function Keys</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F1</span></span><span class="dash">—</span><span class="desc">What's This?</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F2</span></span><span class="dash">—</span><span class="desc">Edit cell comment</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F3</span></span><span class="dash">—</span><span class="desc">Paste function into formula</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F4</span></span><span class="dash">—</span><span class="desc">Find Next</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F5</span></span><span class="dash">—</span><span class="desc">Find</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F6</span></span><span class="dash">—</span><span class="desc">Previous Pane</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F8</span></span><span class="dash">—</span><span class="desc">Add to selection</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F9</span></span><span class="dash">—</span><span class="desc">Calculate active worksheet</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F10</span></span><span class="dash">—</span><span class="desc">Display shortcut menu</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">F11</span></span><span class="dash">—</span><span class="desc">New worksheet</span></div>
+    </div>
+  </div>
+
+  <!-- ④ CTRL + FUNCTION KEYS -->
+  <div class="card c-orange">
+    <div class="card-header">⚙ Ctrl + Function Keys</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F3</span></span><span class="dash">—</span><span class="desc">Define name</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F4</span></span><span class="dash">—</span><span class="desc">Close</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F5</span></span><span class="dash">—</span><span class="desc">XL, Restore window size</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F6</span></span><span class="dash">—</span><span class="desc">Next workbook window</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F6</span></span><span class="dash">—</span><span class="desc">Previous workbook window</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F7</span></span><span class="dash">—</span><span class="desc">Move window</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F8</span></span><span class="dash">—</span><span class="desc">Resize window</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F9</span></span><span class="dash">—</span><span class="desc">Minimize workbook</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F10</span></span><span class="dash">—</span><span class="desc">Maximize or restore window</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F11</span></span><span class="dash">—</span><span class="desc">Inset 4.0 Macro sheet</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F1</span></span><span class="dash">—</span><span class="desc">File Open</span></div>
+    </div>
+  </div>
+
+  <!-- ⑤ ALT SHORTCUTS -->
+  <div class="card c-teal">
+    <div class="card-header">Alt ALT Shortcuts</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">F1</span></span><span class="dash">—</span><span class="desc">Insert Chart</span></div>
+      <div class="row"><span class="key"><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">F2</span></span><span class="dash">—</span><span class="desc">Save As</span></div>
+      <div class="row"><span class="key"><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">F4</span></span><span class="dash">—</span><span class="desc">Exit</span></div>
+      <div class="row"><span class="key"><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">↓</span></span><span class="dash">—</span><span class="desc">Display AutoComplete list</span></div>
+      <div class="row"><span class="key"><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">'</span></span><span class="dash">—</span><span class="desc">Format Style dialog box</span></div>
+      <div class="row"><span class="key"><span class="kbd">Alt</span> or <span class="kbd">F10</span></span><span class="dash">—</span><span class="desc">Activate the menu</span></div>
+    </div>
+  </div>
+
+  <!-- ⑥ CTRL + SHIFT + SYMBOL -->
+  <div class="card c-gold">
+    <div class="card-header"># Ctrl + Shift + Symbol Keys</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">~</span></span><span class="dash">—</span><span class="desc">General format</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">!</span></span><span class="dash">—</span><span class="desc">Comma format</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">@</span></span><span class="dash">—</span><span class="desc">Time format</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">#</span></span><span class="dash">—</span><span class="desc">Date format</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">$</span></span><span class="dash">—</span><span class="desc">Currency format</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">%</span></span><span class="dash">—</span><span class="desc">Percent format</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">^</span></span><span class="dash">—</span><span class="desc">Exponential format</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">&amp;</span></span><span class="dash">—</span><span class="desc">Place outline border around selected cells</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">_</span></span><span class="dash">—</span><span class="desc">Remove outline border</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">*</span></span><span class="dash">—</span><span class="desc">Select current region</span></div>
+    </div>
+  </div>
+
+  <!-- ⑦ OTHER CTRL SHORTCUTS -->
+  <div class="card c-red">
+    <div class="card-header">✦ Other Ctrl Shortcuts</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">+</span></span><span class="dash">—</span><span class="desc">Insert</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">-</span></span><span class="dash">—</span><span class="desc">Delete</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">1</span></span><span class="dash">—</span><span class="desc">Format cells dialog box</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">2</span></span><span class="dash">—</span><span class="desc">Bold</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">3</span></span><span class="dash">—</span><span class="desc">Italic</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">4</span></span><span class="dash">—</span><span class="desc">Underline</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">5</span></span><span class="dash">—</span><span class="desc">Strikethrough</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">6</span></span><span class="dash">—</span><span class="desc">Show/Hide objects</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">7</span></span><span class="dash">—</span><span class="desc">Show/Hide Standard toolbar</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">8</span></span><span class="dash">—</span><span class="desc">Toggle Outline symbols</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">9</span></span><span class="dash">—</span><span class="desc">Hide rows</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">0</span></span><span class="dash">—</span><span class="desc">Hide columns</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">(</span></span><span class="dash">—</span><span class="desc">Unhide rows</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">)</span></span><span class="dash">—</span><span class="desc">Unhide columns</span></div>
+    </div>
+  </div>
+
+  <!-- ⑧ NAVIGATION SHORTCUTS -->
+  <div class="card c-pink">
+    <div class="card-header">⊕ Navigation Shortcuts</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Tab</span></span><span class="dash">—</span><span class="desc">In toolbar: next toolbar</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Tab</span></span><span class="dash">—</span><span class="desc">In toolbar: previous toolbar</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Tab</span></span><span class="dash">—</span><span class="desc">In workbook: activate next</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">Tab</span></span><span class="dash">—</span><span class="desc">In workbook: activate previous</span></div>
+      <div class="row"><span class="key"><span class="kbd">Tab</span></span><span class="dash">—</span><span class="desc">Next tool</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">Tab</span></span><span class="dash">—</span><span class="desc">Previous tool</span></div>
+      <div class="row"><span class="key"><span class="kbd">Enter</span></span><span class="dash">—</span><span class="desc">Do the command</span></div>
+      <hr class="divider"/>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F</span></span><span class="dash">—</span><span class="desc">Font Drop down List</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">F+F</span></span><span class="dash">—</span><span class="desc">Font tab of Format Cell Dialog</span></div>
+      <div class="row"><span class="key"><span class="kbd">Shift</span><span class="plus">+</span><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">P</span></span><span class="dash">—</span><span class="desc">Point size Drop down List</span></div>
+    </div>
+  </div>
+
+  <!-- ⑨ ALIGNMENT — single col -->
+  <div class="card c-green">
+    <div class="card-header">☰ Alignment Shortcuts</div>
+    <div class="card-body">
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">E</span></span><span class="dash">—</span><span class="desc">Align center</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">J</span></span><span class="dash">—</span><span class="desc">Justify</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">L</span></span><span class="dash">—</span><span class="desc">Align left</span></div>
+      <div class="row"><span class="key"><span class="kbd">Ctrl</span><span class="plus">+</span><span class="kbd">R</span></span><span class="dash">—</span><span class="desc">Align right</span></div>
+    </div>
+  </div>
+
+  <!-- ⑩ WINDOWS SHORTCUTS — span 2 -->
+  <div class="card c-blue span-2">
+    <div class="card-header">⊞ Windows Shortcuts</div>
+    <div class="card-body two-col">
+      <div class="row"><span class="key"><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">Tab</span></span><span class="dash">—</span><span class="desc">Switch applications</span></div>
+      <div class="row"><span class="key"><span class="kbd">Win</span><span class="plus">+</span><span class="kbd">D</span></span><span class="dash">—</span><span class="desc">Go to desktop</span></div>
+      <div class="row"><span class="key"><span class="kbd">Win</span><span class="plus">+</span><span class="kbd">P</span></span><span class="dash">—</span><span class="desc">Project screen</span></div>
+      <div class="row"><span class="key"><span class="kbd">Win</span><span class="plus">+</span><span class="kbd">M</span></span><span class="dash">—</span><span class="desc">Minimize all windows</span></div>
+      <div class="row"><span class="key"><span class="kbd">Win</span><span class="plus">+</span><span class="kbd">E</span></span><span class="dash">—</span><span class="desc">Open File Explorer</span></div>
+      <div class="row"><span class="key"><span class="kbd">Win</span><span class="plus">+</span><span class="kbd">S</span></span><span class="dash">—</span><span class="desc">Search</span></div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  ⭐ Master these shortcuts. <span class="g">Save time.</span> <span class="gr">Made By eD.</span> 🚀
+</footer>
+
+</body>
+</html>
